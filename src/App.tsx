@@ -5,6 +5,7 @@ type Project = {
   category: string;
   description: string;
   technologies: string[];
+  note?: string;
   link?: {
     href: string;
     label: string;
@@ -12,6 +13,17 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    title: "StudyAI",
+    category: "KI & LLM · Universität",
+    description:
+      "Eine Webanwendung zur Analyse von Vorlesungsunterlagen mit RAG, semantischer Suche und LLM-Integration entwickelt. Unterstützt Fragen, Zusammenfassungen, Lernkarten und die Klausurvorbereitung.",
+    technologies: ["RAG", "Semantische Suche", "LLM", "Webanwendung"],
+    link: {
+      href: "https://github.com/yazanalmssad/studyAI/",
+      label: "Auf GitHub ansehen",
+    },
+  },
   {
     title: "Ames Housing",
     category: "Data Science · Universität",
@@ -29,6 +41,7 @@ const projects: Project[] = [
     description:
       "Eine vollständige Webanwendung von der Konzeption bis zur Fehlerbehebung entwickelt. Benutzeroberfläche und serverseitige Logik verbunden sowie Daten über Schnittstellen verarbeitet und bereitgestellt.",
     technologies: ["TypeScript", "React", "REST APIs", "Git"],
+    note: "Universitätsprojekt",
   },
   {
     title: "SSE-Webanwendung",
@@ -36,6 +49,7 @@ const projects: Project[] = [
     description:
       "Eine Webanwendung mit serverseitiger SSE-Architektur konzipiert und umgesetzt. Echtzeitdaten vom Server an den Browser übertragen und die Frontend-Server-Kommunikation getestet und optimiert.",
     technologies: ["JavaScript", "HTML", "CSS", "SSE"],
+    note: "Universitätsprojekt",
   },
   {
     title: "SmartUmrechner",
@@ -74,35 +88,33 @@ const additionalExperience = [
 ];
 
 const skills = {
-  Sprachen: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "Bash"],
-  "Web & APIs": [
+  Programmiersprachen: ["Java", "Python", "JavaScript", "TypeScript", "SQL"],
+  "Web & Frameworks": [
     "React",
+    "FastAPI",
     "Spring Boot",
     "HTML",
     "CSS",
     "REST APIs",
-    "OpenAPI",
-    "Swagger",
   ],
   Datenbanken: ["PostgreSQL", "MongoDB", "MySQL"],
-  Engineering: [
-    "Objektorientierte Programmierung",
-    "MVC",
-    "Komponentenarchitektur",
-    "UML",
-    "Unit-Testing",
-    "Refactoring",
-    "Design Patterns",
+  "KI & LLM": [
+    "RAG",
+    "Embeddings",
+    "Semantische Suche",
+    "LLM-APIs",
+    "Prompt Engineering",
+    "Gemini API",
   ],
+  "Backend & Security": ["SQLAlchemy", "JWT-Authentifizierung"],
   Tools: [
     "Git",
     "GitHub",
     "GitLab",
     "Docker",
-    "Docker Compose",
     "Visual Studio Code",
-    "Eclipse",
   ],
+  Grundlagen: ["OOP", "MVC", "UML", "Unit Testing"],
 };
 
 const currentYear = new Date().getFullYear();
@@ -134,7 +146,7 @@ function App() {
             <p className="hero-description">
               Ich bin Yazan Al Mssad und studiere Medieninformatik an der
               Berliner Hochschule für Technik. Mein zusätzlicher Schwerpunkt
-              liegt auf Machine Learning.
+              liegt auf KI-gestützten Anwendungen und Machine Learning.
             </p>
 
             <div className="hero-actions">
@@ -158,7 +170,7 @@ function App() {
             </div>
             <div className="portrait-note">
               <span>Fokus</span>
-              <strong>Web · Software · Data</strong>
+              <strong>Web · Software · KI</strong>
             </div>
           </div>
 
@@ -198,8 +210,8 @@ function App() {
           <div className="projects-intro">
             <h2>Gebaut, getestet, gelernt.</h2>
             <p>
-              Projekte aus Web Engineering, Softwareentwicklung und Data Science
-              — von der ersten Konzeption bis zur Veröffentlichung.
+              Projekte aus Web Engineering, KI-Anwendungen, Softwareentwicklung
+              und Data Science — von der Konzeption bis zur Veröffentlichung.
             </p>
           </div>
 
@@ -224,11 +236,11 @@ function App() {
                   >
                     {project.link.label}
                   </a>
-                ) : (
+                ) : project.note ? (
                   <span className="project-link project-link-muted">
-                    Universitätsprojekt
+                    {project.note}
                   </span>
-                )}
+                ) : null}
               </article>
             ))}
           </div>
@@ -272,7 +284,7 @@ function App() {
 
         <section className="contact section-wrap" id="contact">
           <p className="kicker">Kontakt</p>
-          <h2>Kontakt aufnehmen.</h2>
+          <h2>Kontakt</h2>
           <div className="contact-bottom">
             <a className="contact-mail" href="mailto:almssadyazan0@gmail.com">
               almssadyazan0@gmail.com
